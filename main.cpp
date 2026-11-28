@@ -133,5 +133,108 @@ int main()
             }
         }
     }
+    while (true)
+    {
+        cout << "\n====================================\n";
+        cout << "   RAJSHAHI TOURIST ROUTE FINDER\n";
+        cout << "====================================\n";
+
+        cout << "Starting Location: " << names[0] << "\n\n";
+
+        cout << "Select your destination:\n";
+
+        for (int i = 1; i <= 6; i++)
+        {
+            cout << i << ". " << names[i] << endl;
+        }
+
+        cout << "0. Exit\n";
+
+        cout << "\nEnter your choice: ";
+
+        int destination;
+        cin >> destination;
+
+        if (destination == 0)
+        {
+            cout << "Thank you!\n";
+            break;
+        }
+
+        if (destination < 1 || destination > 6)
+        {
+            cout << "Invalid choice!\n";
+            continue;
+        }
+
+        cout << "\nDestination: " << names[destination] << endl;
+
+        cout << "Total Distance: "
+             << dist[destination] << " km\n";
+
+        vector<int> reversePath;
+
+        int current = destination;
+
+        while (current != -1)
+        {
+            reversePath.push_back(current);
+
+            if (current == source)
+                break;
+
+            current = parent[current];
+        }
+
+        vector<int> path;
+
+        for (int i = (int)reversePath.size() - 1; i >= 0; i--)
+        {
+            path.push_back(reversePath[i]);
+        }
+
+
+        cout << "\nShortest Route:\n";
+
+        for (int i = 0; i < (int)path.size(); i++)
+        {
+            cout << names[path[i]];
+
+            if (i != (int)path.size() - 1)
+                cout << " -> ";
+        }
+
+        cout << "\n\n";
+
+
+        // Display individual road distances
+        cout << "Route Details:\n";
+
+        for (int i = 0; i < (int)path.size(); i++)
+        {
+            int node = path[i];
+
+            cout << i + 1 << ". " << names[node];
+
+            if (i == 0)
+            {
+                cout << " (Start, 0 km)";
+            }
+            else
+            {
+                int previous = path[i - 1];
+
+                int roadDistance = dist[node] - dist[previous];
+
+                cout << " (+" << roadDistance
+                     << " km, Total: " << dist[node] << " km)";
+            }
+
+            cout << endl;
+        }
+    }
+
+    return 0;
+}
 
 }
