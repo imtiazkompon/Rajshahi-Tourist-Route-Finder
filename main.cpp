@@ -91,4 +91,47 @@ int main()
 
     adj[13].push_back({6, 5});
     adj[6].push_back({13, 5});
+
+    //Imtiaz Ahmed (Dijkstra)
+
+    vector<int> dist(n, INT_MAX);
+    vector<int> parent(n, -1);
+
+    priority_queue<
+        pair<int, int>,
+        vector<pair<int, int>>,
+        greater<pair<int, int>>
+    > pq;
+
+    int source = 0;
+
+    dist[source] = 0;
+
+    pq.push({0, source});
+
+    while (!pq.empty())
+    {
+        int d = pq.top().first;
+        int u = pq.top().second;
+
+        pq.pop();
+
+        if (d != dist[u])
+            continue;
+
+        for (auto x : adj[u])
+        {
+            int v = x.first;
+            int w = x.second;
+
+            if (d + w < dist[v])
+            {
+                dist[v] = d + w;
+                parent[v] = u;
+
+                pq.push({dist[v], v});
+            }
+        }
+    }
+
 }
